@@ -1,0 +1,167 @@
+/* ==========================================
+   Settings Page Styles
+   ========================================== */
+
+.settings-page {
+    max-width: 600px;
+}
+
+.settings-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.settings-section__title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+}
+
+.settings-section__description {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+/* API Key Input */
+.settings-api-key {
+    position: relative;
+}
+
+.settings-api-key__input-wrapper {
+    position: relative;
+    display: flex;
+    gap: 10px;
+}
+
+.settings-api-key__toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 4px;
+    color: var(--text-muted);
+    cursor: pointer;
+    z-index: 1;
+}
+
+/* Slider Control */
+.settings-slider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.settings-slider input[type="range"] {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 6px;
+    background: var(--bg-input);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-color);
+    outline: none;
+}
+
+.settings-slider input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+    box-shadow: 0 0 6px rgba(0, 200, 83, 0.3);
+}
+
+.settings-slider input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+    border: none;
+}
+
+.settings-slider__value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-primary);
+    min-width: 36px;
+    text-align: center;
+}
+
+/* Theme Toggle */
+.settings-theme-toggle {
+    display: flex;
+    gap: 10px;
+}
+
+.settings-theme-btn {
+    flex: 1;
+    padding: 14px;
+    background: var(--bg-input);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.settings-theme-btn:hover {
+    border-color: var(--border-light);
+}
+
+.settings-theme-btn.active {
+    border-color: var(--color-primary);
+    background: var(--color-primary-alpha);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.settings-theme-btn__icon {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+/* Danger Zone */
+.settings-danger {
+    border-color: rgba(230, 0, 0, 0.3);
+}
+
+.settings-danger .settings-section__title {
+    color: var(--color-secondary);
+}
+
+.settings-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-input);
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 12px;
+}
+
+.settings-status__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.settings-status__dot--active {
+    background: var(--color-primary);
+    box-shadow: 0 0 6px var(--color-primary);
+}
+
+.settings-status__dot--inactive {
+    background: var(--color-secondary);
+}

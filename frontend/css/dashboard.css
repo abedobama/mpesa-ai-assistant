@@ -1,0 +1,236 @@
+/* ==========================================
+   Dashboard Page Styles
+   ========================================== */
+
+/* Stat Cards Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--stat-accent, var(--color-primary));
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.stat-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.stat-card__label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-card__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary-alpha);
+}
+
+.stat-card__icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--color-primary);
+}
+
+.stat-card__icon--red {
+    background: rgba(230, 0, 0, 0.1);
+}
+
+.stat-card__icon--red svg {
+    stroke: var(--color-secondary);
+}
+
+.stat-card__icon--blue {
+    background: rgba(54, 162, 235, 0.1);
+}
+
+.stat-card__icon--blue svg {
+    stroke: #36A2EB;
+}
+
+.stat-card__icon--purple {
+    background: rgba(153, 102, 255, 0.1);
+}
+
+.stat-card__icon--purple svg {
+    stroke: #9966FF;
+}
+
+.stat-card__icon--yellow {
+    background: rgba(255, 206, 86, 0.1);
+}
+
+.stat-card__icon--yellow svg {
+    stroke: #FFCE56;
+}
+
+.stat-card__icon--teal {
+    background: rgba(75, 192, 192, 0.1);
+}
+
+.stat-card__icon--teal svg {
+    stroke: #4BC0C0;
+}
+
+.stat-card__value {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.stat-card__detail {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.stat-card--positive .stat-card__value {
+    color: var(--color-primary);
+}
+
+.stat-card--negative .stat-card__value {
+    color: var(--color-secondary);
+}
+
+/* Charts Section */
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+}
+
+.chart-card__title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.chart-card__canvas {
+    position: relative;
+    width: 100%;
+    max-height: 300px;
+}
+
+/* Top Recipients Table */
+.recipients-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.recipients-table th {
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.recipients-table td {
+    padding: 12px 14px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.recipients-table tr:last-child td {
+    border-bottom: none;
+}
+
+.recipients-table tr:hover td {
+    background: var(--color-primary-alpha);
+}
+
+.recipients-table__rank {
+    width: 40px;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.recipients-table__name {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.recipients-table__amount {
+    font-weight: 600;
+    text-align: right;
+}
+
+.recipients-table__count {
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* Dashboard Grid Full Width */
+.dashboard-full {
+    margin-bottom: 24px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card__value {
+        font-size: 20px;
+    }
+}
